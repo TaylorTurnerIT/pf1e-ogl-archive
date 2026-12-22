@@ -1,0 +1,24 @@
+{
+  "name": "pf1e-ogl-archive",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Long-term preservation tooling, provenance catalog, and verified OGL 1.0a / CC archive pipeline for Pathfinder 1e third-party Open Game Content.",
+  "scripts": {
+    "archive": "bun src/cli.ts",
+    "check:types": "bunx tsc --noEmit",
+    "check:lint": "bunx biome check .",
+    "check:leaks": "bun src/checks/leakGuard.ts",
+    "check:exports": "bun src/checks/exportGate.ts",
+    "check": "bun run check:lint && bun run check:types && bun run check:leaks && bun run check:exports && bun test",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "yaml": "^2.8.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/bun": "^1.3.0",
+    "typescript": "^5.9.0"
+  }
+}

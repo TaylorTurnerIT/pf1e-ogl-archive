@@ -1,0 +1,21 @@
+# Dependencies & runtime
+node_modules/
+.DS_Store
+*.log
+
+# HARD LEGAL BOUNDARY: private research scrapes, unverified snapshots,
+# raw PDFs, forum/Reddit archives, outreach CRM & personal contact data
+# MUST NEVER enter git history.
+private-staging/
+outreach.*
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+*.pdf
+*.docx
+*.zst
+*.warc
+*.warc.gz
+.env
+.env.*

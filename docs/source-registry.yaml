@@ -1,0 +1,261 @@
+version: 1
+scope: pf1e-3pp-ogl
+excluded_scopes:
+  - wotc-3.5e
+  - wotc-5e
+  - wotc-product-identity
+  - square-enix-ip
+  - pathfinder-infinite-cca
+  - paizo-cup-only
+
+sources:
+  # ──────────────────────────────────────────────────────────────────────────
+  # Track A — Wayback CDX Rescue & Dead / Broken Domains
+  # ──────────────────────────────────────────────────────────────────────────
+  - id: p6codex-wayback
+    name: P6 Codex (Wayback Rescue)
+    track: wayback
+    url: https://p6codex.com/
+    wayback_prefix: p6codex.com/
+    wayback_to: "20260805"
+    system_scope: pf1e
+    default_license_state: QUARANTINE_AUDIT
+    crawl_delay_sec: 1.5
+    notes: Domain lapsed 2026-08-05 and was sniped by DropCatch/HugeDomains in Oct 2026. Recover AbridgedP6CodexV0p2.pdf, alpha releases, and HTML; audit Section 15 / author permission before export.
+
+  - id: grandwiki-wayback
+    name: The Grand OGL Wiki (Wayback Rescue)
+    track: wayback
+    url: http://grandwiki.wikidot.com/
+    wayback_prefix: grandwiki.wikidot.com/
+    system_scope: pf1e
+    default_license_state: QUARANTINE_AUDIT
+    crawl_delay_sec: 1.5
+    notes: Defunct early OGL wiki cited in Library of Metzofitz Section 15 notices. Filter strictly to PF1e 3PP entries; quarantine until per-book OGC/PI verified.
+
+  - id: d20modernpf-wayback
+    name: d20ModernPF / The Modern Hero SRD (Wayback Rescue)
+    track: wayback
+    url: http://d20modernpf.com/
+    wayback_prefix: d20modernpf.com/
+    system_scope: pf1e
+    default_license_state: QUARANTINE_AUDIT
+    crawl_delay_sec: 1.5
+    notes: Defunct PF1e modern rules SRD (Game Room Creations). Audit Section 15 before export.
+
+  - id: jessesdnd-epicpf-wayback
+    name: Jesse's Epic Pathfinder (Wayback Rescue)
+    track: wayback
+    url: https://jessesdnd.com/epicpf
+    wayback_prefix: jessesdnd.com/epicpf
+    system_scope: pf1e
+    default_license_state: PRIVATE_OUTREACH
+    crawl_delay_sec: 1.5
+    notes: Live site returns HTTP 500 (Drupal 7 on PHP 8.3). Recover via Wayback only into private-staging; hold for license/author verification.
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # Track B — Endangered Live Wikis (Wikidot & Miraheze)
+  # ──────────────────────────────────────────────────────────────────────────
+  - id: porphyrarpg-wikidot
+    name: Porphyra Roleplaying Game Wiki
+    track: wikidot
+    url: https://porphyrarpg.wikidot.com/
+    sitemap_url: https://porphyrarpg.wikidot.com/sitemap.xml
+    system_scope: pf1e
+    default_license_state: QUARANTINE_AUDIT
+    site_license_claim: "OPEN GAME LICENSE Version 1.0a - All text is Open Game Content."
+    crawl_delay_sec: 1.5
+    estimated_pages: 11392
+    notes: "Clean PF1e 3PP OGL 1.0a target (Purple Duck Games). Uses sharded sitemap_page_1.xml + sitemap_page_2.xml; deduplicate root URL and skip system:/nav:/search:/thread shards."
+
+  - id: metzo-miraheze
+    name: Library of Metzofitz (Miraheze)
+    track: mediawiki
+    url: https://metzo.miraheze.org/
+    api_url: https://metzo.miraheze.org/w/api.php
+    system_scope: pf1e
+    default_license_state: QUARANTINE_AUDIT
+    robots_advisory: "Miraheze default robots.txt disallows /w/; prefer official XML dump or polite low-rate authorized sync."
+    crawl_delay_sec: 1.0
+    estimated_pages: 37791
+    notes: Primary PF1e 3PP hub (Dreamscarred Press, Lost Spheres, Legendary Games, Studio M—, Little Red Goblin Games). Requires per-book Section 15 match before export.
+
+  - id: sf3pp-wikidot
+    name: Starfinder 3PP Wiki
+    track: wikidot
+    url: https://sf3pp.wikidot.com/
+    sitemap_url: https://sf3pp.wikidot.com/sitemap.xml
+    system_scope: starfinder
+    default_license_state: BLOCKED_LICENSE
+    crawl_delay_sec: 1.5
+    notes: Out of PF1e scope (Starfinder 1e). Logged for future Starfinder preservation phase.
+
+  - id: pfogc-wikidot
+    name: PFOGC (Early PF1e Beta / PFS Relic)
+    track: wikidot
+    url: https://pfogc.wikidot.com/
+    sitemap_url: https://pfogc.wikidot.com/sitemap.xml
+    system_scope: pf1e
+    default_license_state: QUARANTINE_AUDIT
+    crawl_delay_sec: 1.5
+    notes: Primarily Paizo 1PP / early PFS compilation (696 sitemap URLs). Low priority for 3PP archive; hold in quarantine.
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # Track C — Structured VTT & Character Builder GitHub Repos
+  # ──────────────────────────────────────────────────────────────────────────
+  - id: pcgen-pf1e-3pp
+    name: PCGen Pathfinder 1e 3PP Data Sets
+    track: structured-repo
+    format: pcgen-lst
+    repo: PCGen/pcgen
+    branch: master
+    system_scope: pf1e
+    default_license_state: QUARANTINE_AUDIT
+    path_allowlist:
+      - data/pathfinder/4_winds_fantasy_gaming/
+      - data/pathfinder/alluria_publishing/
+      - data/pathfinder/ascension_games/
+      - data/pathfinder/dreamscarred_press/
+      - data/pathfinder/everyman_gaming/
+      - data/pathfinder/kobold_press/
+      - data/pathfinder/legendary_games/
+      - data/pathfinder/minotaur_games/
+      - data/pathfinder/pfsrd_publishing/
+      - data/pathfinder/rite_publishing/
+      - data/pathfinder/storm_bunny_studios/
+      - data/pathfinder/super_genius_games/
+      - data/pathfinder/total_party_kill_games/
+      - data/pathfinder/tripod_machine/
+    notes: "27 PF1e 3PP .pcc books with GAMEMODE:Pathfinder, ISOGL:YES, and COPYRIGHT: Section 15 lines. Strictly excludes data/3e, data/35e, data/5e, data/pathfinder/paizo/, and homebrew/."
+
+  - id: bahamutdragon-pcgen-3pp
+    name: BahamutDragon PCGen Fork (PF1e 3PP Only)
+    track: structured-repo
+    format: pcgen-lst
+    repo: BahamutDragon/pcgen
+    branch: master
+    system_scope: pf1e
+    default_license_state: QUARANTINE_AUDIT
+    path_allowlist:
+      - data/pathfinder/amora_game/
+      - data/pathfinder/jon_brazer_enterprises/
+      - data/pathfinder/rite_publishing/
+      - data/pathfinder/troll_in_the_corner/
+    notes: 4 non-homebrew PF1e 3PP .pcc books. Strictly excludes data/35e, data/5e, data/darksun_35e, data/starwars*, and homebrew/final_fantasy/.
+
+  - id: soxmax-pf1-psionics
+    name: Foundry PF1 Psionics (Dreamscarred Press)
+    track: structured-repo
+    format: foundry-yaml
+    repo: SoxMax/pf1-psionics
+    branch: main
+    system_scope: pf1e
+    default_license_state: QUARANTINE_AUDIT
+    path_allowlist:
+      - packs-source/
+    notes: 1,612 plaintext Foundry YAML files with system.sources[] and OGL 1.0a LICENSE. Skip _Folder.yaml and strip Foundry UI/meta fields.
+
+  - id: ethaks-pf1spheres
+    name: Foundry PF1 Spheres (Drop Dead Studios)
+    track: structured-repo
+    format: foundry-yaml
+    repo: Ethaks/pf1spheres
+    branch: master
+    system_scope: pf1e
+    default_license_state: QUARANTINE_AUDIT
+    path_allowlist:
+      - src/packs/
+    notes: 4,280 plaintext Foundry YAML files SPDX-tagged LicenseRef-OGL-1.0a via REUSE.toml. High-value cross-check corpus.
+
+  - id: shadowchemosh-hl-3pp
+    name: Hero Lab Community 3PP Pack (Quarantine Only)
+    track: structured-repo
+    format: herolab-xml
+    repo: shadowchemosh/HL-Pack-Pathfinder
+    branch: master
+    system_scope: pf1e
+    default_license_state: PRIVATE_OUTREACH
+    filename_allowlist:
+      - "COM_3PPPack*.user"
+      - "COM_Source_210 - *.1st"
+    notes: HOLD BEHIND LEGAL REVIEW. No OGL.txt; COM_Source_200 header claims gaming-group-only XML/script copyright. Parse in private-staging only, strip <eval>/<exprreq>, never auto-export.
+
+  - id: baileymh-pf1e-content
+    name: Foundry PF1e Content (Paizo CUP / PI Hold)
+    track: structured-repo
+    format: foundry-json
+    repo: baileymh/pf1e-content
+    branch: main
+    system_scope: pf1e
+    default_license_state: BLOCKED_LICENSE
+    notes: Predominantly Paizo/AON content under Paizo Community Use Policy (Legal.txt) with Golarion PI and 3.5e pack. Blocked from 3PP OGL auto-export.
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # Track D — Private Discovery & Outreach Index (PRIVATE_OUTREACH ONLY)
+  # ──────────────────────────────────────────────────────────────────────────
+  - id: paizo-forums-3pp
+    name: Paizo Forums (3PP Discussion & Homebrew)
+    track: forum-discovery
+    engine: paizo
+    url: https://paizo.com/community/forums/pathfinder/firstEdition/thirdPartyProducts
+    robots_url: https://paizo.com/robots.txt
+    system_scope: pf1e
+    default_license_state: PRIVATE_OUTREACH
+    crawl_delay_sec: 10.0
+    notes: "Serves HTTP 200 cleanly; robots.txt enforces Crawl-delay: 10. Private outreach index only — never publish forum text or untagged Google Docs."
+
+  - id: gitp-forums-wayback
+    name: Giant in the Playground Forums (Wayback / Manual Only)
+    track: forum-discovery
+    engine: gitp-wayback
+    url: https://forums.giantitp.com/forumdisplay.php?15-Homebrew-Design&prefixid=Pathfinder
+    wayback_prefix: forums.giantitp.com/showthread.php?
+    system_scope: pf1e
+    default_license_state: PRIVATE_OUTREACH
+    crawl_delay_sec: 2.0
+    notes: Live GitP is behind Cloudflare managed challenge (HTTP 403). Never bypass Cloudflare — seed strictly from Wayback CDX, Common Crawl, or manual browser exports into private-staging.
+
+  - id: reddit-pathfinder-rpg
+    name: r/Pathfinder_RPG Historical Archive (Dump Import Only)
+    track: forum-discovery
+    engine: reddit-dump
+    url: https://www.reddit.com/r/Pathfinder_RPG/
+    system_scope: pf1e
+    default_license_state: PRIVATE_OUTREACH
+    crawl_delay_sec: 0
+    notes: Ingest offline Pushshift / Arctic Shift JSONL/NDJSON dumps locally into private-staging/outreach.sqlite to catalog buried OGL links, Google Docs, PDFs, and author handles. Never publish Reddit user posts without explicit license/permission.
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # Explicitly Blocked High-Risk IP / Out-of-Scope Targets (Recorded for Audit)
+  # ──────────────────────────────────────────────────────────────────────────
+  - id: blocked-wotc-eberron
+    name: Eberron Pathfinder Conversions (WotC PI)
+    track: blocked
+    url: https://pf-eberron.wikidot.com/
+    system_scope: wotc-3.5e
+    default_license_state: BLOCKED_LICENSE
+    notes: Blocked — WotC 3.5e / Eberron Product Identity.
+
+  - id: blocked-wotc-darksun
+    name: Dark Sun / Athas Wiki (WotC PI)
+    track: blocked
+    url: https://athas.miraheze.org/
+    system_scope: wotc-3.5e
+    default_license_state: BLOCKED_LICENSE
+    notes: Blocked — Dead (404) and WotC Dark Sun Product Identity.
+
+  - id: blocked-squareenix-ffd20
+    name: Final Fantasy d20 / pathFinal Fantasy (Square Enix IP)
+    track: blocked
+    url: https://finalfantasyd20.com/
+    system_scope: pf1e
+    default_license_state: BLOCKED_LICENSE
+    notes: Blocked — Square Enix trademark and copyright IP hazard.
+
+  - id: blocked-pathfinder-infinite
+    name: Pathfinder Infinite Community Content
+    track: blocked
+    url: https://www.pathfinderinfinite.com/
+    system_scope: pf1e
+    default_license_state: BLOCKED_LICENSE
+    notes: Blocked — Pathfinder Infinite CCA is incompatible with OGL redistribution.
