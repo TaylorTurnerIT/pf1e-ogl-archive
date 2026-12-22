@@ -337,7 +337,7 @@ function walkFiles(dir: string, out: string[]): void {
 
 export function ingestStructuredRepoDirectory(params: {
   sourceId: string;
-  format: "foundry-yaml" | "pcgen-lst" | "herolab-xml";
+  format: "foundry-yaml" | "pcgen-lst" | "herolab-xml" | "markdown-repo";
   repoDir: string;
   catalog: PreservationCatalog;
   limit?: number;
@@ -432,6 +432,51 @@ export function ingestStructuredRepoDirectory(params: {
         if (parsedItems.length >= maxItems) break;
         parsedItems.push(item);
       }
+    }
+  } else if (params.format === "markdown-repo") {
+    const licenseFile = [
+      path.join(root, "license"),
+      path.join(root, "LICENSE"),
+      path.join(root, "OGL.txt"),
+    ].find((p) => fs.existsSync(p));
+    const fallbackSection15 = licenseFile
+      ? fs.readFileSync(licenseFile, "utf8")
+      : null;
+
+    for (const file of files) {
+      if (parsedItems.length >= maxItems) break;
+      if (!file.endsWith(".md")) continue;
+      const rel = path.relative(root, file).replaceAll(path.sep, "/");
+      const base = path.basename(file).toLowerCase();
+      if (
+        base === "readme.md" ||
+        base === "3.5.md" ||
+        base.startsWith("pfs-") ||
+        rel.startsWith(".github/")
+      ) {
+        skipped++;
+        continue;
+      }
+      const body = fs.readFileSync(file, "utf8").trim();
+      if (!body) {
+        skipped++;
+        continue;
+      }
+      const heading = body.match(/^#\s+(.+)$/m)?.[1]?.trim();
+      const title =
+        heading || path.basename(file, ".md").replace(/[-_]+/g, " ");
+      const topDir = rel.split("/")[0] ?? "markdown";
+      const slug = slugify(rel.replace(/\.md$/i, ""));
+      parsedItems.push({
+        entryId: `${params.sourceId}:${slugify(topDir)}:${slug}`,
+        entryType: slugify(topDir),
+        title,
+        sourceBook: "Pathfinder 1e OGL SRD",
+        publisher: null,
+        section15: fallbackSection15,
+        bodyText: body,
+        sourcePath: rel,
+      });
     }
   }
 

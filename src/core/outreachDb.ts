@@ -69,6 +69,7 @@ export interface AuthorOutreachRecord {
 
 const OUTREACH_SCHEMA_SQL = `
 PRAGMA journal_mode = WAL;
+PRAGMA busy_timeout = 15000;
 PRAGMA foreign_keys = ON;
 
 CREATE TABLE IF NOT EXISTS authors (

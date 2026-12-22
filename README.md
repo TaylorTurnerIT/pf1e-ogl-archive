@@ -40,6 +40,10 @@ bun run archive forum-wayback --source gitp-forums-wayback --limit 25
 bun run archive reddit-dump --source reddit-pathfinder-rpg --file ./private-staging/raw/reddit/Pathfinder_RPG_submissions.jsonl --limit 500
 bun run archive probe-gdoc --url "https://docs.google.com/document/d/<DOC_ID>/edit"
 
+# Pack all loose raw captures into compressed, FTS5-searchable private-staging/blobs.sqlite
+bun run archive pack-blobs --prune
+bun run archive search-blobs --q "mind blade"
+
 # Generate quarantine & outreach triage reports into private-staging/reports/
 bun run archive report
 ```

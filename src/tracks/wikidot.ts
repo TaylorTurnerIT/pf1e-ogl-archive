@@ -2,7 +2,10 @@ import type { PreservationCatalog } from "../core/catalog.ts";
 import type { FetchLike } from "../core/http.ts";
 import { evaluateLicense } from "../core/license.ts";
 import { slugify } from "../core/slug.ts";
-import { writeRawArtifact } from "../core/snapshotStore.ts";
+import {
+  readRawArtifactMeta,
+  writeRawArtifact,
+} from "../core/snapshotStore.ts";
 
 export const DEFAULT_WIKIDOT_USER_AGENT =
   "pf1e-ogl-archive/0.1 (+https://github.com/TaylorTurnerIT/pf1e-ogl-archive; polite Wikidot preservation)";
@@ -136,36 +139,51 @@ export async function pullWikidotPages(params: {
   catalog: PreservationCatalog;
   rawRoot?: string;
   delayMs?: number;
+  force?: boolean;
   fetchImpl?: FetchLike;
   userAgent?: string;
   allowOutsidePrivate?: boolean;
 }): Promise<{
   readonly fetched: number;
+  readonly skipped: number;
   readonly failed: Array<{ url: string; error: string }>;
 }> {
   const fetchImpl = params.fetchImpl ?? globalThis.fetch;
   const userAgent = params.userAgent ?? DEFAULT_WIKIDOT_USER_AGENT;
-  const delayMs = params.delayMs ?? 1500;
+  const delayMs = params.delayMs ?? 1200;
   let fetched = 0;
+  let skipped = 0;
   const failed: Array<{ url: string; error: string }> = [];
 
   for (let i = 0; i < params.urls.length; i++) {
     const pageUrl = params.urls[i];
     if (!pageUrl) continue;
-    if (i > 0) await sleep(delayMs);
+    const pathname = new URL(pageUrl).pathname.replace(/^\/+|\/+$/g, "");
+    const slug = slugify(pathname || "index");
+    if (
+      !params.force &&
+      readRawArtifactMeta(params.sourceId, "pages", slug, params.rawRoot)
+    ) {
+      skipped++;
+      continue;
+    }
+    if (fetched > 0 || failed.length > 0) await sleep(delayMs);
 
     try {
-      const res = await fetchImpl(pageUrl, {
-        headers: { "User-Agent": userAgent },
-      });
-      if (!res.ok) {
-        failed.push({ url: pageUrl, error: `HTTP ${res.status}` });
+      let res: Response | null = null;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        if (attempt > 0) await sleep(delayMs * 2 ** attempt);
+        res = await fetchImpl(pageUrl, {
+          headers: { "User-Agent": userAgent },
+        });
+        if (res.status !== 429 && res.status !== 503) break;
+      }
+      if (!res?.ok) {
+        failed.push({ url: pageUrl, error: `HTTP ${res?.status ?? "err"}` });
         continue;
       }
       const html = await res.text();
       const meta = extractWikidotPageMetadata(html);
-      const pathname = new URL(pageUrl).pathname.replace(/^\/+|\/+$/g, "");
-      const slug = slugify(pathname || "index");
 
       const stored = writeRawArtifact(
         {
@@ -233,6 +251,11 @@ export async function pullWikidotPages(params: {
         },
       );
       fetched++;
+      if ((fetched + skipped) % 100 === 0) {
+        console.error(
+          `[${params.sourceId}] progress: ${fetched + skipped}/${params.urls.length} (fetched=${fetched}, skipped=${skipped}, failed=${failed.length})`,
+        );
+      }
     } catch (err) {
       failed.push({
         url: pageUrl,
@@ -241,5 +264,5 @@ export async function pullWikidotPages(params: {
     }
   }
 
-  return { fetched, failed };
+  return { fetched, skipped, failed };
 }

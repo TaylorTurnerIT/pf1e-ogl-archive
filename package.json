@@ -10,8 +10,8 @@
     "check:lint": "bunx biome check .",
     "check:leaks": "bun src/checks/leakGuard.ts",
     "check:exports": "bun src/checks/exportGate.ts",
-    "check": "bun run check:lint && bun run check:types && bun run check:leaks && bun run check:exports && bun test",
-    "test": "bun test"
+    "check": "bun run check:lint && bun run check:types && bun run check:leaks && bun run check:exports && bun run test",
+    "test": "bun test tests/"
   },
   "dependencies": {
     "yaml": "^2.8.1"

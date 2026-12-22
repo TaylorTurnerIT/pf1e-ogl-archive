@@ -6,6 +6,7 @@ export interface ArchivePaths {
   readonly repoRoot: string;
   readonly privateRoot: string;
   readonly catalogDbPath: string;
+  readonly blobsDbPath: string;
   readonly outreachDbPath: string;
   readonly rawRoot: string;
   readonly reportsRoot: string;
@@ -20,6 +21,7 @@ export function resolveArchivePaths(repoRoot = REPO_ROOT): ArchivePaths {
     repoRoot: root,
     privateRoot,
     catalogDbPath: path.join(privateRoot, "catalog.sqlite"),
+    blobsDbPath: path.join(privateRoot, "blobs.sqlite"),
     outreachDbPath: path.join(privateRoot, "outreach.sqlite"),
     rawRoot: path.join(privateRoot, "raw"),
     reportsRoot: path.join(privateRoot, "reports"),

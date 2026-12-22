@@ -11,6 +11,7 @@
    - **Tracked public repository (`src/`, `docs/`, `registry/`, `exports/`):** Tooling, source registry, verbatim OGL Section 15 registry, and verified OGL/CC outputs that pass `bun run check:exports`.
    - **`.gitignore`d `private-staging/` (never committed):**
      - `private-staging/catalog.sqlite` — Master provenance, capture, entry, Section 15, and audit log database.
+     - `private-staging/blobs.sqlite` — Content-addressed Zstandard-compressed payload store (`blobs` + `blob_refs` + `blob_fts` FTS5 full-text index), replacing tens of thousands of loose raw HTML/wikitext/PDF files via `bun run archive pack-blobs --prune`.
      - `private-staging/outreach.sqlite` — Isolated database for private forum/Reddit discovery (`threads`, `external_links`, `authors`, personal contact refs). Keeping PII in a separate SQLite file ensures public catalog tooling never touches personal contact data.
      - `private-staging/raw/` — Immutable raw snapshots (`HTML`, `Wikitext`, `XML`, `.lst`, `YAML`, `PDF`).
      - `private-staging/reports/` — Local quarantine & outreach triage reports.

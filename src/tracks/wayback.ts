@@ -2,7 +2,10 @@ import type { PreservationCatalog } from "../core/catalog.ts";
 import type { FetchLike } from "../core/http.ts";
 import { evaluateLicense } from "../core/license.ts";
 import { slugify } from "../core/slug.ts";
-import { writeRawArtifact } from "../core/snapshotStore.ts";
+import {
+  readRawArtifactMeta,
+  writeRawArtifact,
+} from "../core/snapshotStore.ts";
 
 export const WAYBACK_CDX_URL = "https://web.archive.org/cdx/search/cdx";
 export const WAYBACK_TIMEMAP_URL = "https://web.archive.org/web/timemap/cdx";
@@ -337,11 +340,13 @@ export async function rescueWaybackCaptures(params: {
   rawRoot?: string;
   limit?: number;
   delayMs?: number;
+  force?: boolean;
   fetchImpl?: FetchLike;
   userAgent?: string;
   allowOutsidePrivate?: boolean;
 }): Promise<{
   readonly saved: number;
+  readonly skipped: number;
   readonly failed: Array<{ url: string; error: string }>;
 }> {
   const maxItems = params.limit ?? params.captures.length;
@@ -350,12 +355,23 @@ export async function rescueWaybackCaptures(params: {
     .slice(0, maxItems);
   const delayMs = params.delayMs ?? 1500;
   let saved = 0;
+  let skipped = 0;
   const failed: Array<{ url: string; error: string }> = [];
 
   for (let i = 0; i < targets.length; i++) {
     const cap = targets[i];
     if (!cap) continue;
-    if (i > 0) await sleep(delayMs);
+    const slug = slugify(
+      `${new URL(cap.normalizedUrl).pathname || "index"}-${cap.timestamp.slice(0, 8)}-${cap.digest.slice(0, 6)}`,
+    );
+    if (
+      !params.force &&
+      readRawArtifactMeta(params.sourceId, cap.kind, slug, params.rawRoot)
+    ) {
+      skipped += 1;
+      continue;
+    }
+    if (saved > 0 || failed.length > 0) await sleep(delayMs);
 
     try {
       const response = await fetchWithRetry(cap.playbackUrl, {
@@ -392,9 +408,6 @@ export async function rescueWaybackCaptures(params: {
         continue;
       }
 
-      const slug = slugify(
-        `${new URL(cap.normalizedUrl).pathname || "index"}-${cap.timestamp.slice(0, 8)}-${cap.digest.slice(0, 6)}`,
-      );
       const stored = writeRawArtifact(
         {
           source: params.sourceId,
@@ -469,5 +482,5 @@ export async function rescueWaybackCaptures(params: {
     }
   }
 
-  return { saved, failed };
+  return { saved, skipped, failed };
 }

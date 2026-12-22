@@ -72,6 +72,7 @@ export interface CatalogSummary {
 
 const CATALOG_SCHEMA_SQL = `
 PRAGMA journal_mode = WAL;
+PRAGMA busy_timeout = 15000;
 PRAGMA foreign_keys = ON;
 
 CREATE TABLE IF NOT EXISTS sources (

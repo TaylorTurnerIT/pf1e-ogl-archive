@@ -100,6 +100,26 @@ sources:
     crawl_delay_sec: 1.5
     notes: Primarily Paizo 1PP / early PFS compilation (696 sitemap URLs). Low priority for 3PP archive; hold in quarantine.
 
+  - id: d20pfsrd-3pp
+    name: d20PFSRD (3rd-Party & Alternative Rule Systems)
+    track: sitemap-html
+    url: https://www.d20pfsrd.com/
+    sitemap_url: https://www.d20pfsrd.com/sitemap.xml.gz
+    system_scope: pf1e
+    default_license_state: QUARANTINE_AUDIT
+    crawl_delay_sec: 0.4
+    notes: "robots.txt explicitly allows /sitemap*.xml and sets crawl-delay: 0. Pulls 3rd-party and alternative-rule-systems pages politely with per-page OGL Section 15 extraction."
+
+  - id: obsidian-pf1e-srd
+    name: Obsidian TTRPG Community PF1e SRD Markdown
+    track: structured-repo
+    format: markdown-repo
+    repo: Obsidian-TTRPG-Community/Pathfinder-1E-SRD-Markdown
+    branch: main
+    system_scope: pf1e
+    default_license_state: QUARANTINE_AUDIT
+    notes: 7,295 clean OGL 1.0a PF1e SRD Markdown files (spells, bestiary, afflictions-and-hazards). Excludes 3.5.md and PFS metadata stubs.
+
   # ──────────────────────────────────────────────────────────────────────────
   # Track C — Structured VTT & Character Builder GitHub Repos
   # ──────────────────────────────────────────────────────────────────────────
