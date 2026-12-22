@@ -9,7 +9,8 @@ Pathfinder 1e third-party Open Game Content is actively disappearing as independ
 ## Safety & Licensing Model
 
 - **Public repo (`src/`, `docs/`, `registry/`, `exports/`):** Code, source registry, verified Section 15 notice database, and `VERIFIED_OGL` / `VERIFIED_CC` exports only.
-- **Private local staging (`private-staging/`, `.gitignore`d):** Raw captures, PDFs, `catalog.sqlite`, `outreach.sqlite`, forum/Reddit discovery dumps, and unverified quarantine files.
+- **Per-wiki Git submodules (`wikis/<name>`):** Independent `wdotcrawl` Wikidot revision-history repositories (`wikis/spheresofpower`, `wikis/pfogc`, `wikis/porphyrarpg`) pinned as sub-repos so each wiki preserves its own unmerged commit history under this umbrella (`git clone --recurse-submodules`).
+- **Private local staging (`private-staging/`, `.gitignore`d):** Raw captures, PDFs, `catalog.sqlite`, `blobs.sqlite`, `outreach.sqlite`, forum/Reddit discovery dumps, and unverified quarantine files.
 - **Hard blocks:** WotC 3.5e/5e/Eberron/Dark Sun, Square Enix (`Final Fantasy d20`), Pathfinder Infinite CCA, and Paizo CUP-only material are blocked at both registry and classifier layers.
 - **Quarantine-first:** Every newly captured item enters `QUARANTINE_AUDIT` or `PRIVATE_OUTREACH` until Section 15 attribution and Product Identity clearance pass.
 

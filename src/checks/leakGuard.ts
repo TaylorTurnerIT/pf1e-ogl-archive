@@ -20,7 +20,7 @@ const ALLOWED_EMAIL_DOMAINS = new Set([
   "spheres.wiki",
 ]);
 
-const SKIP_DIRS = new Set([".git", "node_modules", "private-staging"]);
+const SKIP_DIRS = new Set([".git", "node_modules", "private-staging", "wikis"]);
 
 function walkPublicFiles(dir: string, out: string[]): void {
   if (!fs.existsSync(dir)) return;

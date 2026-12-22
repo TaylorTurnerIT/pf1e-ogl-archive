@@ -9,6 +9,7 @@
 1. **Pathfinder 1e 3PP OGL focus:** Excludes Wizards of the Coast D&D 3.5e / 5e SRDs, WotC setting Product Identity (Eberron, Dark Sun/Athas), Square Enix conversions (Final Fantasy d20), Pathfinder Infinite CCA works, and Paizo Community Use Policy (CUP)-only prose/art.
 2. **Physical Public vs. Private Split:**
    - **Tracked public repository (`src/`, `docs/`, `registry/`, `exports/`):** Tooling, source registry, verbatim OGL Section 15 registry, and verified OGL/CC outputs that pass `bun run check:exports`.
+   - **Per-wiki Git submodules (`wikis/`):** Standalone `wdotcrawl` git repositories (one per Wikidot wiki) linked via `.gitmodules` so each wiki retains its own chronological author/revision `git log` without merging histories together.
    - **`.gitignore`d `private-staging/` (never committed):**
      - `private-staging/catalog.sqlite` — Master provenance, capture, entry, Section 15, and audit log database.
      - `private-staging/blobs.sqlite` — Content-addressed Zstandard-compressed payload store (`blobs` + `blob_refs` + `blob_fts` FTS5 full-text index), replacing tens of thousands of loose raw HTML/wikitext/PDF files via `bun run archive pack-blobs --prune`.
