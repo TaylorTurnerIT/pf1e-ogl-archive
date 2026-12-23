@@ -4,3 +4,6 @@
 [submodule "wikis/pfogc"]
 	path = wikis/pfogc
 	url = https://github.com/TaylorTurnerIT/pfogc-wikidot-archive.git
+[submodule "wikis/porphyrarpg"]
+	path = wikis/porphyrarpg
+	url = https://github.com/TaylorTurnerIT/porphyrarpg-wikidot-archive.git
